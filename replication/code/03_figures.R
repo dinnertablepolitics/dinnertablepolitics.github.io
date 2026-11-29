@@ -3,7 +3,8 @@
 #   by week relative to Thanksgiving, net of individual fixed effects.
 # Figure 2 (paper, panels a-c): how the opinion index moves with close family's
 #   orientation in each week relative to Thanksgiving (ev x family interactions).
-# Output: output/figures/figure1.pdf, output/figures/figure2.pdf (+ csv of the estimates)
+# Output: output/figures/figure1.pdf, figure2.pdf (+ csv of the estimates) and
+#   figure_combined.pdf (combined-sample panels of both, used in the report)
 
 source("code/00_functions.R")
 suppressMessages(library(ggplot2))
@@ -53,3 +54,10 @@ fwrite(f2, "output/figures/figure2_estimates.csv")
 ggsave("output/figures/figure2.pdf", plot_event(f2, "Effect of close family being\none point further right"),
        width = 6.5, height = 2.6)
 print(f1[order(sample, week)], digits = 3); print(f2[order(sample, week)], digits = 3)
+
+# Report figure: the combined-sample panels of both figures side by side (saves space in
+# the report; the country panels are in figure1.pdf and figure2.pdf)
+fc <- rbind(f1[sample == "Combined"][, panel := "(a) Political discussion with close family"],
+            f2[sample == "Combined"][, panel := "(b) Opinion index x close family's orientation"])
+p_c <- plot_event(fc, "Estimate relative to week -1") + facet_wrap(~panel, nrow = 1, scales = "free_y")
+ggsave("output/figures/figure_combined.pdf", p_c, width = 6.5, height = 2.5)

@@ -60,8 +60,9 @@ replication/
 | In the report | Script | File |
 |---|---|---|
 | Table 1 (main replication) | `code/02_table1.R` | `output/tables/table1.tex` |
-| Figure 1 (event study, talking politics with family) | `code/03_figures.R` | `output/figures/figure1.pdf` |
-| Figure 2 (event study, opinion index × family orientation) | `code/03_figures.R` | `output/figures/figure2.pdf` |
+| Paper Figure 1 a–c, all panels (talking politics with family; repo only) | `code/03_figures.R` | `output/figures/figure1.pdf` |
+| Paper Figure 2 a–c, all panels (opinion index × family orientation; repo only) | `code/03_figures.R` | `output/figures/figure2.pdf` |
+| Figure 1 (combined-sample panels of both event studies) | `code/03_figures.R` | `output/figures/figure_combined.pdf` |
 | Table on threats to internal validity | `code/05_threats.R` | `output/tables/table_threats.tex` |
 | Extension and robustness table | `code/04_extension.R` | `output/tables/table_extension.tex` |
 | Numbers on the PS4 website | `code/06_website_data.R` | `../assets/data/results.json`, `results.js` |
@@ -74,7 +75,7 @@ replication/
 | `code/00_functions.R` | variable construction, regression helpers, LaTeX formatting, wild cluster bootstrap | – |
 | `code/01_clean.R` | R translation of the author's `data_cleaning.do` (only the variables we need), including the k-nearest-neighbour opinion index | `data/derived/data_clean_random.csv`, `data_clean_missing.csv` |
 | `code/02_table1.R` | Table 1 column 1: paper vs. our estimates under two tie rules, and the range over 50 random seeds; all 8 columns of Table 1 for comparison | `output/tables/table1.tex`, `table1_seeds.csv`, `table1_all_columns.csv` |
-| `code/03_figures.R` | event-study figures (paper Figure 1 a–c and Figure 2 a–c) | `output/figures/figure1.pdf`, `figure2.pdf` (+ estimates as csv) |
+| `code/03_figures.R` | event-study figures (paper Figure 1 a–c and Figure 2 a–c) | `output/figures/figure1.pdf`, `figure2.pdf`, `figure_combined.pdf` (+ estimates as csv) |
 | `code/04_extension.R` | robustness: simple index, excluding low-quality answers, placebo week, country × week clustering with wild cluster bootstrap | `output/tables/table_extension.tex`, `extension_results.csv` |
 | `code/05_threats.R` | checks for the critical evaluation: Table 1 col. 1 without the 2019 waves; response behaviour in the Thanksgiving week (person × week grid) | `output/tables/table_threats.tex`, `threats_*.csv` |
 

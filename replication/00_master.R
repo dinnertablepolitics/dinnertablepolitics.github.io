@@ -32,7 +32,7 @@ ol <- "../../overleaf"
 if (dir.exists(ol)) {
   dir.create(file.path(ol, "tables"), showWarnings = FALSE); dir.create(file.path(ol, "figures"), showWarnings = FALSE)
   file.copy(c("output/tables/table1.tex", "output/tables/table_extension.tex", "output/tables/table_threats.tex"), file.path(ol, "tables"), overwrite = TRUE)
-  file.copy(c("output/figures/figure1.pdf", "output/figures/figure2.pdf"), file.path(ol, "figures"), overwrite = TRUE)
+  file.copy(c("output/figures/figure1.pdf", "output/figures/figure2.pdf", "output/figures/figure_combined.pdf"), file.path(ol, "figures"), overwrite = TRUE)
   cat("\nCopied tables and figures to the local Overleaf clone (not pushed)\n")
 }
 
