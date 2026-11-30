@@ -96,5 +96,3 @@ You may read, rerun and reuse our code for learning. If you do, please cite the 
 ## Credits
 
 We built the pictures and animations ourselves as 3D scenes from simple shapes in Blender 5.3 (the script is `tools/blender-scenes.py`). The typeface is Bricolage Grotesque (SIL Open Font License 1.1). The data are from Cornelson (2025), replication package, Zenodo, doi:10.5281/zenodo.16962525, CC BY 4.0.
-
-Our earlier design used archival photographs, cartoons and film clips from 1951. It is kept as the git tag `v1-archival` and the branch `backup/archival-design`. To put it back on the live site, run `git checkout main && git reset --hard v1-archival && git push --force-with-lease`, or `git revert` the 3D commit instead.
