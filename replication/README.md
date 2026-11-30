@@ -7,7 +7,8 @@ Our own R replication of Table 1 (column 1) and Figures 1–2 (panels a–c) of
 > Cornelson, K. (2026). Politics at the Dinner Table: Thanksgiving and Social Influences on
 > Political Polarisation. *The Economic Journal*, 136(675), 1125–1139. https://doi.org/10.1093/ej/ueaf085
 
-plus the robustness extension and the checks of the critical evaluation in our report.
+plus the robustness extension and the checks of the critical evaluation in our report. The
+report shows the combined-sample panels of both figures as one two-panel figure.
 The same numbers feed the Problem Set 4 website in the repository root.
 
 ## Original replication package
@@ -21,7 +22,7 @@ read its `data_cleaning.do` and table do-files to translate the cleaning steps t
 ## Data
 
 `data/raw/data_raw.dta` is the raw survey file from that package (file
-`3-replication-package.zip`, folder `Data/`, licence CC BY 4.0, downloaded 23 November 2026).
+`3-replication-package.zip`, folder `Data/`, license CC BY 4.0, downloaded November 23, 2026).
 It is the only data we use and it is never modified; all cleaning happens in
 `code/01_clean.R`, which writes the analysis files to `data/derived/`.
 
@@ -59,13 +60,13 @@ replication/
 
 | In the report | Script | File |
 |---|---|---|
-| Table 1 (main replication) | `code/02_table1.R` | `output/tables/table1.tex` |
-| Paper Figure 1 a–c, all panels (talking politics with family; repo only) | `code/03_figures.R` | `output/figures/figure1.pdf` |
-| Paper Figure 2 a–c, all panels (opinion index × family orientation; repo only) | `code/03_figures.R` | `output/figures/figure2.pdf` |
-| Figure 1 (combined-sample panels of both event studies) | `code/03_figures.R` | `output/figures/figure_combined.pdf` |
-| Table on threats to internal validity | `code/05_threats.R` | `output/tables/table_threats.tex` |
-| Extension and robustness table | `code/04_extension.R` | `output/tables/table_extension.tex` |
-| Numbers on the PS4 website | `code/06_website_data.R` | `../assets/data/results.json`, `results.js` |
+| Table 1: main replication (paper vs. ours, tie rules) | `code/02_table1.R` | `output/tables/table1.tex` |
+| Figure 1: event studies, combined sample (panels a and b) | `code/03_figures.R` | `output/figures/figure_combined.pdf` |
+| Table 2: main result without the 2019 waves (critical evaluation) | `code/05_threats.R` | `output/tables/table_threats.tex` |
+| Selective response check in Section 4.1 (numbers in the text) | `code/05_threats.R` | `output/tables/threats_selection.csv`, `threats_response_rates.csv` |
+| Table 3: extension and robustness | `code/04_extension.R` | `output/tables/table_extension.tex` |
+| Country panels of the paper's Figures 1 and 2 (referred to in the report) | `code/03_figures.R` | `output/figures/figure1.pdf`, `figure2.pdf` |
+| Numbers on the PS4 website (not in the report) | `code/06_website_data.R` | `../assets/data/results.json`, `results.js` |
 
 ## All scripts
 
@@ -77,7 +78,7 @@ replication/
 | `code/02_table1.R` | Table 1 column 1: paper vs. our estimates under two tie rules, and the range over 50 random seeds; all 8 columns of Table 1 for comparison | `output/tables/table1.tex`, `table1_seeds.csv`, `table1_all_columns.csv` |
 | `code/03_figures.R` | event-study figures (paper Figure 1 a–c and Figure 2 a–c) | `output/figures/figure1.pdf`, `figure2.pdf`, `figure_combined.pdf` (+ estimates as csv) |
 | `code/04_extension.R` | robustness: simple index, excluding low-quality answers, placebo week, country × week clustering with wild cluster bootstrap | `output/tables/table_extension.tex`, `extension_results.csv` |
-| `code/05_threats.R` | checks for the critical evaluation: Table 1 col. 1 without the 2019 waves; response behaviour in the Thanksgiving week (person × week grid) | `output/tables/table_threats.tex`, `threats_*.csv` |
+| `code/05_threats.R` | checks for the critical evaluation: Table 1 col. 1 without the 2019 waves; response behavior in the Thanksgiving week (person × week grid) | `output/tables/table_threats.tex`, `threats_*.csv` |
 
 ## Notes on differences from the original code
 

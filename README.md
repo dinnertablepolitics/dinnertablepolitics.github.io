@@ -98,7 +98,7 @@ Run `node tools/check-links.mjs` before every push. If the address ever changes,
 | 19 | Set up analytics | Deliberately off: no analytics, no cookies. A cookieless GoatCounter setup behind the consent banner is prepared in `config.js`. |
 | 20 | One clear call to action | “Seat your family”: the calculator, in the top bar, the hero and the picture board. |
 
-## Licence
+## License
 
 Our code may be read, rerun and reused for learning; please cite the site (see `terms.html`).
 The survey data come from the author's replication package and are licensed CC BY 4.0.
