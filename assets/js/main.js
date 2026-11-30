@@ -443,7 +443,7 @@
       if (sy && sf) {
         if (sy.dataset.v !== String(o)) { sy.src = "assets/img/calc/you-" + o + ".webp"; sy.dataset.v = o; }
         if (sf.dataset.v !== String(f)) { sf.src = "assets/img/calc/family-" + f + ".webp"; sf.dataset.v = f; }
-        // the guest slides towards the family figure by the size of the pull, drawn 40 times larger (in % of the stage width);
+        // the guest slides toward the family figure by the size of the pull, drawn 40 times larger (in % of the stage width);
         // a pull in the family's direction (right if the family is to your right, left if it is to your left) moves you closer
         var toward = f === o ? 0 : est * Math.sign(f - o);
         sy.style.transform = "translateX(" + Math.max(-6, Math.min(24, toward * 40 * 3.2)) + "%)";

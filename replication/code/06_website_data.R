@@ -19,7 +19,7 @@ thr <- fread("output/tables/threats_events.csv")[term == "fam"]
 sel <- fread("output/tables/threats_selection.csv")
 
 desc <- c("Baseline" = "Our replication of the paper's main model",
-          "Simple index" = "Opinion score built without the nearest-neighbour method",
+          "Simple index" = "Opinion score built without the nearest-neighbor method",
           "Excl. low-quality" = "Drops answers that tick the same box for every statement and people sharing an IP address",
           "Placebo week" = "Pretends Thanksgiving happened two weeks earlier; should show no effect",
           "No 2019" = "Leaves out 2019 (Canadian election, US impeachment hearings)",

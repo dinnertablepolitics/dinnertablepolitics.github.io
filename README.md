@@ -80,7 +80,7 @@ GitHub Pages serves the site from the root folder of the `main` branch, with HTT
 | 10 | Alt text on images | Every picture has a description, and the charts and drawings have SVG titles. |
 | 11 | Compressed images | WebP files of 39 to 320 KB, with responsive `srcset` and lazy loading below the fold. |
 | 12 | Page load speed | About 410 KB in total, no third-party requests, and the font is preloaded. |
-| 13 | Color contrast | All text meets WCAG AA (black on mint, grey and orange, and grey text #595959 on white at 7:1). |
+| 13 | Color contrast | All text meets WCAG AA (black on mint, gray and orange, and gray text #595959 on white at 7:1). |
 | 14 | Mobile friendly | The site has its own phone layout, and we checked it at 390, 768 and 1440 px. |
 | 15 | Custom 404 page | `404.html` ("This seat is empty"). |
 | 16 | No broken links | `node tools/check-links.mjs` checks every local link, file and anchor. |

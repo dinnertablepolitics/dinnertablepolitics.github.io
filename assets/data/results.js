@@ -116,7 +116,7 @@ window.RESULTS =
       "sd_y": 0.2972,
       "b_sd": 0.0506,
       "se_sd": 0.0193,
-      "about": "Opinion score built without the nearest-neighbour method"
+      "about": "Opinion score built without the nearest-neighbor method"
     },
     {
       "spec": "Excl. low-quality",
