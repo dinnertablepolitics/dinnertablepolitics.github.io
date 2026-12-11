@@ -1,7 +1,7 @@
 # All 3D scenes for Dinner Table Politics, built from primitives.
 #   Blender -b -P scenes.py -- <mode> <out> [engine] [samples] [width] [height]
 # modes: hero (turntable animation, out = frame path prefix), still_hero, topdown, turkey,
-#        track (ping-pong animation), question, magnifier, social
+#        track (ping-pong animation), question, question_loop (4 s loop for the quiz), magnifier, social
 import bpy, math, sys, mathutils
 
 A = sys.argv[sys.argv.index("--") + 1:]
@@ -171,17 +171,37 @@ elif MODE == "track":
     for fr, z in ((36, 0.36), (54, 0.95), (72, 0.36), (108, 0.36), (126, 0.95), (144, 0.36)):
         you.location.z = z; you.keyframe_insert("location", index=2, frame=fr)
     camera((0.6, -7.6, 4.2), (0.2, 0, 0.9), 40)
-elif MODE == "question":
-    figure(0, 0, 3, (0, -5), z0=0.0, scale=1.3)
+elif MODE in ("question", "question_loop"):
+    mid = figure(0, 0, 3, (0, -5), z0=0.0, scale=1.3)
     # question mark from a torus arc + bar + dot, in orange
     bpy.ops.mesh.primitive_torus_add(location=(0, 0, 4.7), major_radius=0.55, minor_radius=0.17, rotation=(math.radians(90), 0, 0))
     q = bpy.context.active_object; q.data.materials.append(M["orange"]); smooth(q)
     bm_cut = add("cube", (-0.45, 0, 4.35), (0.5, 0.5, 0.45), material=M["orange"])
     mod = q.modifiers.new("cut", "BOOLEAN"); mod.object = bm_cut; mod.operation = "DIFFERENCE"; bm_cut.hide_render = True
-    smooth(add("cylinder", (0.0, 0, 3.9), radius=0.17, depth=0.5, material=M["orange"]))
-    smooth(add("uv_sphere", (0, 0, 3.35), (0.2, 0.2, 0.2), material=M["orange"]))
-    figure(-2.2, 0.6, 1, (0, 0), scale=1.0); figure(2.2, 0.6, 5, (0, 0), scale=1.0)
+    bar = smooth(add("cylinder", (0.0, 0, 3.9), radius=0.17, depth=0.5, material=M["orange"]))
+    dot = smooth(add("uv_sphere", (0, 0, 3.35), (0.2, 0.2, 0.2), material=M["orange"]))
+    blue = figure(-2.2, 0.6, 1, (0, 0), scale=1.0); red = figure(2.2, 0.6, 5, (0, 0), scale=1.0)
     camera((0, -11.5, 3.9), (0, 0, 2.55), 31)
+    if MODE == "question_loop":
+        # 4 s loop at 24 fps: the middle figure looks to blue, back, to red, back; the one it looks at hops;
+        # the question mark bobs twice and sways once. Frame 97 equals frame 1, so frames 1-96 loop seamlessly.
+        anim = True; scene.frame_start, scene.frame_end = 1, 96
+        qm = bpy.data.objects.new("qmark", None); scene.collection.objects.link(qm); qm.location = (0, 0, 4.1)
+        bpy.context.view_layer.update()
+        for o in (q, bm_cut, bar, dot):
+            o.parent = qm; o.matrix_parent_inverse = qm.matrix_world.inverted()
+        def keys(obj, path, idx, pts):
+            for fr, v in pts:
+                getattr(obj, path)[idx] = v; obj.keyframe_insert(path, index=idx, frame=fr)
+        base, turn = mid.rotation_euler[2], math.radians(32)
+        keys(mid, "rotation_euler", 2, [(1, base), (10, base), (22, base - turn), (38, base - turn), (50, base),
+                                        (58, base), (70, base + turn), (86, base + turn), (97, base)])
+        for fig, f0 in ((blue, 24), (red, 72)):
+            keys(fig, "location", 2, [(1, 0), (f0, 0), (f0 + 5, 0.22), (f0 + 10, 0), (97, 0)])
+        a = 0.12
+        keys(qm, "location", 2, [(1, 4.1 - a), (25, 4.1 + a), (49, 4.1 - a), (73, 4.1 + a), (97, 4.1 - a)])
+        b = math.radians(9)
+        keys(qm, "rotation_euler", 2, [(1, -b), (49, b), (97, -b)])
 elif MODE == "magnifier":
     table_scene(chairs=False, seats=[(120, 1), (200, 5), (300, 2), (20, 6)])
     g = bpy.data.objects.new("glass", None); scene.collection.objects.link(g); g.location = (0.4, -0.6, 3.6); g.rotation_euler = (math.radians(62), 0, math.radians(20))
