@@ -12,6 +12,15 @@
   var C = { ink: tok("--ink"), bg: tok("--bg"), mint: tok("--mint"), orange: tok("--orange"), grey: tok("--grey"), mid: tok("--chart-mid"),
     blue: tok("--blue"), red: tok("--red"), blueDark: tok("--blue-on-dark"), redDark: tok("--red-on-dark") };
   var POL = [0, 1, 2, 3, 4, 5, 6].map(function (v) { return tok("--pol-" + v); });
+  // a light/dark switch while the page is open: re-read the tokens and let the charts redraw
+  var darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+  if (darkMQ.addEventListener) darkMQ.addEventListener("change", function () {
+    var map = { ink: "--ink", bg: "--bg", mint: "--mint", orange: "--orange", grey: "--grey", mid: "--chart-mid",
+      blue: "--blue", red: "--red", blueDark: "--blue-on-dark", redDark: "--red-on-dark" };
+    for (var k in map) C[k] = tok(map[k]);
+    for (var i = 0; i < 7; i++) POL[i] = tok("--pol-" + i);
+    window.dispatchEvent(new Event("resize"));
+  });
 
   function el(name, attrs, parent) {
     var e = document.createElementNS(SVGNS, name);
@@ -172,6 +181,7 @@
         var j = i - 100; x = 640 + (j % 11) * 22; y = 30 + Math.floor(j / 11) * 36; fill = C.ink;
       }
       var r = el("rect", { x: x.toFixed(1), y: y.toFixed(1), width: s + 2, height: s + 2, fill: fill }, g);
+      if (fill === C.ink) r.setAttribute("class", "ink");   // follows the theme through CSS
       if (!reduced && i >= 64) {     // the ribbon and the rows start among the scattered answers and flow to their place
         var sx = 10 + rnd() * 270, sy = 10 + rnd() * (H - 30);
         r.style.transform = "translate(" + (sx - x).toFixed(1) + "px," + (sy - y).toFixed(1) + "px)";
@@ -191,21 +201,21 @@
     var g = document.getElementById("cal");
     if (!g) return;
     function month(x0, name, startDow, days, mark) {
-      txt(g, x0, 34, name, { "font-size": 18, "font-weight": 600, fill: "#000" });
+      txt(g, x0, 34, name, { "font-size": 18, "font-weight": 600, style: "fill: var(--black)" });
       var cw = 17, ch = 17;
       for (var d = 1; d <= days; d++) {
         var idx = startDow + d - 1, col = idx % 7, row = Math.floor(idx / 7);
         var x = x0 + col * cw, y = 50 + row * ch;
         var on = d === mark;
-        var day = el("rect", { x: x, y: y, width: cw - 3, height: ch - 3, fill: on ? "#000" : "rgba(0,0,0,0.18)", class: "day" + (on ? " holiday" : "") }, g);
+        var day = el("rect", { x: x, y: y, width: cw - 3, height: ch - 3, style: on ? "fill: var(--black)" : "fill: var(--black); fill-opacity: 0.18", class: "day" + (on ? " holiday" : "") }, g);
         day.style.transitionDelay = (d * 18 + (x0 > 100 ? 300 : 0)) + "ms";
       }
     }
     // 2022: October starts on Saturday (Canadian Thanksgiving Mon 10 Oct); November starts Tuesday (US Thu 24 Nov)
     month(18, "October", 5, 31, 10);
     month(160, "November", 1, 30, 24);
-    txt(g, 18, 186, "Canada", { "font-size": 14, fill: "#000" });
-    txt(g, 160, 186, "United States", { "font-size": 14, fill: "#000" });
+    txt(g, 18, 186, "Canada", { "font-size": 14, style: "fill: var(--black)" });
+    txt(g, 160, 186, "United States", { "font-size": 14, style: "fill: var(--black)" });
     onView(g, function () { g.classList.add("in"); });
   })();
 
@@ -413,11 +423,15 @@
     Array.prototype.forEach.call(cells, function (c, i) {
       var sh = dist[c.getAttribute("data-v")] || 0;
       c.style.setProperty("--h", reduced ? Math.round(sh / maxShare * 100) + "%" : "0%");
+      c.style.setProperty("--s", reduced ? Math.max(0.04, sh / maxShare) : 0.04);
       c.querySelector(".bar").style.transitionDelay = i * 70 + "ms";
       c.setAttribute("title", Math.round(sh * 100) + "% of families at " + c.getAttribute("data-v"));
     });
     onView(document.getElementById("strip"), function () {
-      Array.prototype.forEach.call(cells, function (c) { c.style.setProperty("--h", Math.round((dist[c.getAttribute("data-v")] || 0) / maxShare * 100) + "%"); });
+      Array.prototype.forEach.call(cells, function (c) {
+        var q = (dist[c.getAttribute("data-v")] || 0) / maxShare;
+        c.style.setProperty("--h", Math.round(q * 100) + "%"); c.style.setProperty("--s", Math.max(0.04, q));
+      });
     });
     var shownEst = null, stopNum = null;
     function side(v, dark) { return v < 3 ? (dark ? C.blueDark : C.blue) : v > 3 ? (dark ? C.redDark : C.red) : ""; }
@@ -456,7 +470,8 @@
       rf.classList.toggle("to-right", est >= 0.005); rf.classList.toggle("to-left", est <= -0.005);
       var dir = Math.abs(est) < 0.005 ? "would hardly move" : "would move " + Math.abs(est).toFixed(2) + " points to the " + (est > 0 ? "right" : "left");
       var share = Math.round(Math.abs(est) / sd * 100);
-      document.getElementById("res-text").textContent = "Your opinions " + dir + " in the Thanksgiving week" + (share >= 1 ? ", about " + share + "% of the typical spread of opinions." : ".");
+      document.getElementById("res-text").textContent = "Your opinions " + dir + " in the Thanksgiving week" + (share >= 1 ? ", about " + share + "% of the typical spread of opinions." : ".")
+        + (f === o ? " You and your family sit in the same seat, so there is no family pull: this is the model's general Thanksgiving shift at that point of the scale." : "");
       var range = "95% range: " + fmt(lo) + " to " + fmt(hi);
       if (lo < 0 && hi > 0) range += ". The range includes zero, so we cannot rule out no change.";
       document.getElementById("res-range").textContent = range;
@@ -491,7 +506,7 @@
     var rows = R.robustness, unit = "sd", shown = {}, robSeen = false;
     var PAD = 4;   // per cent of the plot cell kept free at each end
     rows.forEach(function (r, i) {
-      shown[r.spec] = i < 5;
+      shown[r.spec] = true;
       if (r.spec === "Baseline") return;          // the baseline is always shown
       var b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.textContent = r.spec;
@@ -535,9 +550,9 @@
         var dot = document.createElement("i"); dot.className = "dot dot-" + g + " plot-dot";
         dot.style.left = xs(v[0]) + "%"; track.appendChild(dot);
         c2.appendChild(track); tr.appendChild(c2);
-        if (!reduced) {     // start every range at zero, then let it travel to its estimate
-          bar.dataset.l = bar.style.left; bar.dataset.w = bar.style.width; dot.dataset.l = dot.style.left;
-          bar.style.left = xs(0) + "%"; bar.style.width = "0%"; dot.style.left = xs(0) + "%";
+        if (!reduced) {     // every range grows out of the zero line
+          var bl = xs(v[0] - 1.96 * v[1]), bw = xs(v[0] + 1.96 * v[1]) - bl;
+          bar.style.transformOrigin = (bw > 0 ? (xs(0) - bl) / bw * 100 : 0) + "% 50%";
           tr.style.setProperty("--d", i * 70 + "ms"); tr.classList.add("row-in");
         }
         var c3 = document.createElement("td"); c3.className = "num";
@@ -556,11 +571,7 @@
       }
       if (!reduced) requestAnimationFrame(function () { requestAnimationFrame(function () {
         if (!robSeen) return;
-        Array.prototype.forEach.call(tbody.querySelectorAll("tr"), function (tr) {
-          tr.classList.add("shown");
-          var bb = tr.querySelector(".bar"), dd = tr.querySelector(".plot-dot");
-          if (bb && bb.dataset.l) { bb.style.left = bb.dataset.l; bb.style.width = bb.dataset.w; dd.style.left = dd.dataset.l; }
-        });
+        Array.prototype.forEach.call(tbody.querySelectorAll("tr"), function (tr) { tr.classList.add("shown"); });
       }); });
       var cap = document.createElement("span"); cap.className = "axis-title";
       cap.textContent = unit === "sd" ? "Effect per point, as a share of the spread of opinions" : "Effect per point, in score points (0\u20136 scale)";
@@ -595,7 +606,7 @@
         if (q === "1") {
           var pick = f.querySelector("input[name=q1]:checked");
           if (!pick) { fb.textContent = "Pick one answer first."; fb.classList.add("no"); return; }
-          var ok = pick.value === "c"; if (!("1" in result)) result["1"] = ok; score();
+          var ok = pick.value === "c"; result["1"] = ok; score();
           fb.textContent = ok ? "Correct." : "Not quite. Think about what happens in the same calendar week in the other country.";
           fb.classList.add(ok ? "ok" : "no");
           if (ok) model.hidden = false;
@@ -609,10 +620,10 @@
             fb.classList.add("no"); inp.focus(); return;
           }
           inp.removeAttribute("aria-invalid");
-          var good = Math.abs(x - 0.16) <= 0.011; if (!("2" in result)) result["2"] = good; score();
+          var good = Math.abs(x - 0.16) <= 0.011; result["2"] = good; score();
           fb.textContent = good ? "Correct: +0.16." : "Not quite. Add up all three parts, each multiplied by its scale value.";
           fb.classList.add(good ? "ok" : "no");
-          model.hidden = false;
+          if (good) model.hidden = false;
         } else {
           var ta = f.querySelector("#q3");
           var words = ta.value.trim().split(/\s+/).filter(Boolean).length;

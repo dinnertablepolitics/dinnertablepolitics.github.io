@@ -85,7 +85,7 @@
 <section class="summary" id="summary" aria-labelledby="summary-title">
   <div class="tiles">
     <div class="tile tile-a"><h2 id="summary-title">The short version</h2></div>
-    <div class="tile tile-b" aria-hidden="true"><span class="big-figure">+0.05</span></div>
+    <div class="tile tile-b" aria-hidden="true"><span class="big-figure">+0.05</span><span class="big-unit">points per step your family stands further right</span></div>
     <figure class="tile tile-c">
       <img src="assets/img/3d-turkey-800.webp" srcset="assets/img/3d-turkey-800.webp 800w, assets/img/3d-turkey-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 50vw" width="800" height="800" loading="lazy" decoding="async" alt="3D view from above the table: a roast turkey in the middle, side dishes in orange and mint, and figures in blue and red seated all around.">
     </figure>
@@ -156,7 +156,7 @@
     <p class="sr-only" id="chart-data" aria-live="polite"></p>
     <figcaption>Change compared with the week before Thanksgiving (week −1). Dots are estimates, bars the 95% range. Week 0 is the Thanksgiving week.<a class="fn" href="#n2" id="r2" aria-label="Note 2">2</a></figcaption>
   </figure>
-  <noscript><p>The interactive chart needs JavaScript. In short: political talk with close family rises by about 5 percentage points in the Thanksgiving week and falls back afterwards.</p></noscript>
+  <noscript><p>The interactive chart needs JavaScript. In short: political talk with close family rises by about 5 percentage points in the Thanksgiving week, then drops below its usual level in the weeks after.</p></noscript>
 </section>
 
 <!-- ============ SHOWCASE: one image across tiles ============ -->
@@ -230,13 +230,14 @@
       <button type="button" aria-pressed="false" data-unit="raw">Score points</button>
     </div>
   </div>
+  <p class="unit-hint">Shown as a share of the spread of opinions, so the simple index, which has its own scale, can be compared. Our main estimate of 0.050 score points is 0.044 of the spread. Labels come from the wild bootstrap, so a range can touch zero and still read reliable.</p>
   <div class="table-wrap">
     <table id="rob-table">
       <caption class="sr-only">Family effect per point the family stands further right, in the Thanksgiving week, under each check</caption>
       <thead>
         <tr>
           <th scope="col">Check</th>
-          <th scope="col" class="col-plot"><span class="legend"><i class="dot dot-yes"></i>reliable <i class="dot dot-mid"></i>borderline <i class="dot dot-no"></i>not reliable</span></th>
+          <th scope="col" class="col-plot"><span class="legend"><span class="key"><i class="dot dot-yes"></i>reliable</span> <span class="key"><i class="dot dot-mid"></i>borderline</span> <span class="key"><i class="dot dot-no"></i>not reliable</span></span></th>
           <th scope="col" class="num">Effect</th>
           <th scope="col" class="num col-range">95% range</th>
           <th scope="col" class="num col-n">Answers</th>
@@ -246,7 +247,7 @@
       <tfoot><tr><td></td><td class="col-plot"><div class="axis" id="rob-axis" aria-hidden="true"></div></td><td colspan="3"></td></tr></tfoot>
     </table>
   </div>
-  <p class="note">Each bar is the 95% range of the family effect, the dot its estimate; the black line is zero. Reliable means p &lt; 0.05 in a wild cluster bootstrap over country-by-week clusters, borderline p &lt; 0.10. “Share of spread” divides by the standard deviation of opinions, so checks with different scales can be compared. The ranges use the paper's standard errors; the label uses the wild bootstrap, so the two can differ slightly.</p>
+  <p class="note">Each bar is the 95% range of the family effect, the dot its estimate; the black line is zero. Reliable means p &lt; 0.05 in a wild cluster bootstrap over country-by-week clusters, borderline p &lt; 0.10. “Share of spread” divides by the standard deviation of opinions, so checks with different scales can be compared. The ranges use the paper's standard errors; the label uses the wild bootstrap, so a range can touch zero and still be labeled reliable.</p>
   <noscript><p>The interactive table needs JavaScript. In short: the family effect stays between about 0.035 and 0.05 standard deviations per point in every check, and is zero in the placebo week.</p></noscript>
 </section>
 
@@ -269,12 +270,12 @@
     <form class="a" data-quiz="1" novalidate>
       <fieldset>
         <legend class="sr-only">Pick one answer</legend>
-        <label><input type="radio" name="q1" value="a"> To get a bigger sample</label>
+        <label><input type="radio" name="q1" value="a"> More respondents make the estimate more precise</label>
         <label><input type="radio" name="q1" value="b"> Canadians are less polarized, so they are a cleaner group</label>
         <label><input type="radio" name="q1" value="c"> Their Thanksgiving falls in a different week, so they show what that week looks like without the holiday</label>
-        <label><input type="radio" name="q1" value="d"> To compare the two health systems</label>
+        <label><input type="radio" name="q1" value="d"> Canadian families talk less about politics at dinner</label>
       </fieldset>
-      <details class="q-hint"><summary>Need a hint?</summary><p>Week fixed effects already remove everything that happens to all respondents in the same calendar week. If both countries celebrated in the same week, what would be left to compare the Thanksgiving week with?</p></details>
+      <details class="q-hint"><summary>Need a hint?</summary><p>To see what the holiday changes, you need people who have no holiday in the same week. Who could that be?</p></details>
       <button class="btn btn-small" type="submit">Check</button>
       <p class="feedback" role="status"></p>
       <div class="model" hidden><p>Week fixed effects remove everything that hits all respondents in a calendar week. Because the two holidays are six weeks apart, the other country serves as the comparison group for the same week, much like a difference-in-differences design.</p></div>
@@ -331,8 +332,10 @@
       <div class="cal-tile added-tile">
         <p class="added-big"><span>6</span> robustness checks we added beyond the main model</p>
         <ul class="added-list">
-          <li>A fake Thanksgiving two weeks early shows almost exactly zero effect, as it should.</li>
-          <li>A wild cluster bootstrap, because only 11 of 66 country-week clusters have a Thanksgiving week.</li>
+          <li>A simpler opinion score, built without the nearest-neighbor method.</li>
+          <li>Dropping answers that tick the same box everywhere and people sharing an IP address.</li>
+          <li>A fake Thanksgiving two weeks early, which shows almost exactly zero effect, as it should.</li>
+          <li>Leaving out 2019, the year of Canada's election and the US impeachment hearings, in both countries, only Canada and only the US.</li>
         </ul>
       </div>
       <dl class="facts">
