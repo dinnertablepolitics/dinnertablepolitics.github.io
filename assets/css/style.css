@@ -315,6 +315,8 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .estimates > div { display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); padding: 10px 16px; }   /* values on one line even when a label wraps */
 .estimates dt { font-size: var(--step-small); color: var(--muted); }
 .estimates dd { margin: 2px 0 0; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.formula { max-width: 480px; padding: 12px 16px; background: var(--surface); font-weight: 500; }   /* the model as one line: plug the three estimates in */
+.formula span { white-space: nowrap; }   /* each term stays whole when the line breaks */
 /* the answer column runs to the right margin like the chart and the table; only text keeps a reading measure,
    and buttons are as wide as their label, so no full-width bar ends in the middle of the screen */
 .a > * { max-width: 58ch; }

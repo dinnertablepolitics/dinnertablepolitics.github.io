@@ -292,10 +292,11 @@
     <form class="a" data-quiz="2" novalidate>
       <p>In the Thanksgiving week, how many points does the opinion score of someone at 3 on the scale move if their family is at 6? Use these estimates:</p>
       <dl class="estimates">
-        <div><dt>Thanksgiving</dt><dd>−0.131</dd></div>
-        <div><dt>× family position</dt><dd>0.050</dd></div>
-        <div><dt>× own position</dt><dd>−0.003</dd></div>
+        <div><dt>β₁ Thanksgiving</dt><dd>−0.131</dd></div>
+        <div><dt>β₂ × family position</dt><dd>0.050</dd></div>
+        <div><dt>β₃ × own position</dt><dd>−0.003</dd></div>
       </dl>
+      <p class="formula"><span>Shift = β₁</span> <span>+ β₂ × family position</span> <span>+ β₃ × own position</span></p>
       <label for="q2">Your answer, in score points</label>
       <input id="q2" name="q2" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0.12" aria-describedby="q2-hint">
       <p class="hint" id="q2-hint">A number between −6 and 6, two decimals.</p>
