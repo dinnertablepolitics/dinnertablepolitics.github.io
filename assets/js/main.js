@@ -639,6 +639,36 @@
       });
     });
   })();
+
+  /* ---------------- quiz calendar rail: marks follow the question in view; answers only after they are out ---------------- */
+  (function calendar() {
+    var cal = document.querySelector(".cal"); if (!cal) return;
+    var note = cal.querySelector(".cal-note");
+    var notes = {
+      "1": "Canada's Thanksgiving is in October, the US one six weeks later. Who has no holiday in each of those weeks?",
+      "1done": "Same week, other country, no holiday: that is the comparison group.",
+      "2": "Only the two holiday weeks get the shift β₁ + β₂ × family + β₃ × own. Every other week is the baseline.",
+      "3": "Week effects remove what hits both countries in a week. What hit only one?",
+      "3done": "Canada voted on October 21, 2019, one week after its Thanksgiving. Only Canada did, so week effects cannot remove it."
+    };
+    function done(q) { var m = document.querySelector('form[data-quiz="' + q + '"] .model'); return m && !m.hidden; }
+    function show() {
+      var st = cal.dataset.step || "1";
+      [["1", ".cmp"], ["3", ".elec"]].forEach(function (p) {
+        var on = done(p[0]); cal.classList.toggle("q" + p[0] + "-done", on);
+        Array.prototype.forEach.call(cal.querySelectorAll(p[1]), function (c) { c.textContent = on ? c.dataset.label : ""; });
+      });
+      note.textContent = notes[st + (done(st) && notes[st + "done"] ? "done" : "")];
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("form[data-quiz]"), function (f) { f.addEventListener("submit", function () { setTimeout(show, 0); }); });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { cal.dataset.step = en.target.querySelector("form[data-quiz]").getAttribute("data-quiz"); show(); } });
+      }, { rootMargin: "-45% 0px -45% 0px" });   // the question crossing the middle of the screen is the one in view
+      Array.prototype.forEach.call(document.querySelectorAll(".quiz-body > .qa-row"), function (r) { if (r.querySelector("form[data-quiz]")) io.observe(r); });
+    }
+    show();
+  })();
 })();
 
 /* ---------------- consent-gated analytics (off unless configured) ---------------- */
