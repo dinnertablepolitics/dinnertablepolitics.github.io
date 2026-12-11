@@ -299,7 +299,8 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 /* on the page axis like every other section: question left of the line, answers from the line on */
 .qa-row { display: grid; grid-template-columns: var(--axis) minmax(0, 1fr); padding-bottom: var(--block); }
 .qa-row > .q-side { grid-column: 1; padding-right: clamp(32px, 4vw, 72px); }
-.level { margin-top: 12px; color: var(--muted); }
+.level { margin-bottom: 12px; color: var(--muted); }
+.q-num { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 8px; }
 .q-side > .q { font-size: var(--step-sub); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
 /* quiz head like "Two holidays" and "About": the title left of the axis, the lead on the right, bottoms aligned */
 .qa-row.qa-head { align-items: end; padding-bottom: calc(var(--block) * 1.5); }   /* the head stands apart from the questions more than they do from each other */
@@ -307,31 +308,39 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .qa-row.qa-head > p { grid-column: 2; max-width: 34ch; font-size: var(--step-lead); line-height: 1.3; padding-bottom: 0.2em; }
 .q { scroll-margin-top: 24px; }
 .qa-row > .a { grid-column: 2; }
+/* a rule over each question, like the rows of the robustness table */
+.qa-row:not(.qa-head):not(.quiz-score) { border-top: 1px solid var(--rule); padding-top: 32px; }
+.a .hint { font-size: 1rem; }
+.estimates { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 0; max-width: 480px; }
+.estimates > div { display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); padding: 10px 16px; }   /* values on one line even when a label wraps */
+.estimates dt { font-size: var(--step-small); color: var(--muted); }
+.estimates dd { margin: 2px 0 0; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 /* the answer column runs to the right margin like the chart and the table; only text keeps a reading measure,
    and buttons are as wide as their label, so no full-width bar ends in the middle of the screen */
 .a > * { max-width: 58ch; }
 .a .btn { justify-self: start; min-width: 160px; }
 .a input[type="text"] { max-width: 320px; }
-@media (min-width: 1280px) {
-  .a fieldset { grid-template-columns: 1fr 1fr; gap: 4px 32px; max-width: none; }   /* four options as two pairs: the row uses the width */
-}
-.a { display: grid; gap: 16px; align-content: start; }
+.a { display: grid; gap: 20px; align-content: start; }
 .a fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 4px; }
 .a fieldset label { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; padding: 8px 0; cursor: pointer; }
-.a input[type="radio"] { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--black); }
+/* drawn radios: the native one with accent-color black reads as empty on the dark ground */
+.a input[type="radio"] { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin: 2px 0 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); cursor: pointer; transition: box-shadow 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+.a input[type="radio"]:checked { background: var(--ink); box-shadow: inset 0 0 0 3px var(--bg); }
+.a input[type="radio"]:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.a fieldset label:has(:checked) { font-weight: 500; }
 .a input[type="text"], .a textarea {
   font: inherit; width: 100%; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 0; background: var(--bg); color: var(--ink);
 }
 .a [aria-invalid="true"] { border-color: var(--error); }
 .hint { font-size: var(--step-small); color: var(--muted); }
 .feedback { font-weight: 500; min-height: 1.5em; }
-.a .feedback:empty { min-height: 0; margin-top: -16px; }   /* no answer yet: the empty live region takes no room, so the last question ends at its button */
+.a .feedback:empty { min-height: 0; margin-top: -20px; }   /* no answer yet: the empty live region takes no room, so the last question ends at its button */
 .feedback.ok { color: var(--ok); }
 .feedback.no { color: var(--error); }
 .model { background: var(--surface); padding: 16px 20px; }
 /* the question-mark figure sits under the first question, in the room its left side leaves empty */
-.quiz-pic { margin-top: 32px; max-width: 280px; }   /* small enough that the first question ends with its answers */
-.q-hint { margin: 16px 0 4px; }
+.qa-head > .quiz-pic { grid-column: 2; margin-top: 32px; max-width: 420px; }   /* under the lead: it opens the quiz instead of hanging off one question */
+.q-hint { margin: 0; }
 .q-hint summary { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; font-weight: 600; list-style: none; }
 .q-hint summary:hover { color: var(--ink); opacity: 0.8; }
 .q-hint summary::-webkit-details-marker { display: none; }
@@ -467,8 +476,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .about .lead { margin-top: 20px; }
   .how-steps { grid-template-columns: 1fr; gap: 20px; }
   .qa-row { grid-template-columns: 1fr; gap: 12px; }
-  .qa-row > *, .qa-row > .q-side, .qa-row > .a, .qa-row.qa-head > h2, .qa-row.qa-head > p, .score-line { grid-column: 1; padding-right: 0; }
-  .quiz-pic { display: none; }   /* on a phone it would sit between the question and its answers */
+  .qa-row > *, .qa-row > .q-side, .qa-row > .a, .qa-row.qa-head > h2, .qa-row.qa-head > p, .qa-head > .quiz-pic, .score-line { grid-column: 1; padding-right: 0; }
   .overlay { position: static; width: auto; padding: 16px 0 0; }
   .about-photo img { aspect-ratio: 4 / 3; }
   .about-colour { grid-template-columns: 1fr; }
