@@ -611,7 +611,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 
 /* calculator: bars grow, the result bumps when it changes, a one-time hint */
 .strip .cell .bar { transition: transform 900ms var(--ease-out); }
-.result-figure.bump { animation: bump 450ms var(--ease-out); }
+.result-figure.bump { animation: bump 240ms var(--ease-out); }
 @keyframes bump { 30% { transform: scale(1.06); } 100% { transform: none; } }
 .scale-row { position: relative; }
 .drag-hint {
@@ -629,11 +629,11 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .chip { transition: background-color 200ms, color 200ms, transform 160ms var(--ease-out); }
 
 /* quiz feedback */
-.feedback.no { animation: shake 380ms ease; }
-.feedback.ok { animation: pop 380ms var(--ease-out); }
+.feedback.no { animation: shake 240ms ease; }
+.feedback.ok { animation: pop 240ms var(--ease-out); }
 @keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 @keyframes pop { 40% { transform: scale(1.06); } }
-.model:not([hidden]) { animation: drop 450ms var(--ease-out); }
+.model:not([hidden]) { animation: drop 260ms var(--ease-out); }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
 
 /* buttons answer the pointer */
@@ -660,7 +660,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .chapters a span { position: absolute; right: 18px; pointer-events: none; overflow: hidden; white-space: nowrap; background: var(--bg); padding: 2px 8px; opacity: 0; transform: translateX(8px); transition: opacity 200ms ease, transform 300ms var(--ease-out); }
 .chapters:hover a span, .chapters a:focus-visible span { opacity: 1; transform: none; }
 .chapters a.on::after { background: var(--orange); transform: scale(1.5); }
-@media (min-width: 1280px) { .chapters.show { display: flex; animation: drop 400ms var(--ease-out); } }
+@media (min-width: 1280px) { .chapters.show { display: flex; animation: drop 260ms var(--ease-out); } }
 
 /* calculator: the 3D seat stage */
 .seat-stage { margin: 12px 0 0; }
@@ -675,7 +675,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .method summary::-webkit-details-marker { display: none; }
 .method summary::before { content: "+"; display: inline-grid; place-items: center; width: 32px; height: 32px; background: var(--mint); color: var(--black); font-weight: 600; transition: transform 300ms var(--ease-out); }
 .method[open] summary::before { transform: rotate(45deg); }
-.method-body { padding: 16px 0 0 44px; animation: drop 450ms var(--ease-out); }
+.method-body { padding: 16px 0 0 44px; animation: drop 260ms var(--ease-out); }
 .eq { font-size: var(--step-body); line-height: 1.6; padding: 16px 20px; background: var(--surface); overflow-x: auto; }
 .method-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin-top: 24px; }
 .method-list dt { font-weight: 600; }
@@ -683,6 +683,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 
 /* footnotes and citations */
 .fn { font-size: 0.7em; vertical-align: super; line-height: 0; margin-left: 2px; color: inherit; font-weight: 600; padding: 0 2px; text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
+@media (pointer: coarse) { .fn { position: relative; } .fn::after { content: ""; position: absolute; inset: -12px -8px; } }
 .notes { grid-column: 1 / 9; grid-row: 2; margin-top: calc(var(--block) - 16px); max-width: 72ch; }   /* the sources sit under the photo */
 .cite { display: grid; gap: 12px; align-content: start; justify-items: start; border-top: 1px solid var(--rule); padding-top: 24px; }
 .notes h3, .cite h3 { font-size: var(--step-lead); letter-spacing: -0.02em; margin: 0 0 12px; }
@@ -698,7 +699,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .qa-row:has(+ .quiz-score[hidden]) { padding-bottom: 0; }   /* the last question: the section gap alone separates it from About */
 .score-line { grid-column: 1; padding-right: clamp(32px, 4vw, 72px); font-size: var(--step-sub); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
 .score-tips { grid-column: 2; }
-.quiz-score:not([hidden]) { animation: drop 500ms var(--ease-out); }
+.quiz-score:not([hidden]) { animation: drop 260ms var(--ease-out); }
 
 /* easter egg */
 .leopard { position: fixed; right: 24px; bottom: 0; z-index: 70; width: 220px; transform: translateY(105%); transition: transform 800ms cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; }
