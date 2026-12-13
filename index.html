@@ -92,8 +92,8 @@
     <div class="tile tile-text">
       <div class="summary-grid">
         <div class="sum-item"><h3>The question</h3><p>Politics in North America is splitting into camps, and most people mostly talk to people who think like them. Does a meal with relatives who vote differently pull you toward them, or push you further away?</p></div>
-        <div class="sum-item"><h3>The study</h3><p>Economist Kirsten Cornelson surveyed 2,006 Americans and Canadians every week around Thanksgiving in 2019, 2021 and 2022.</p></div>
-        <div class="sum-item"><h3>The answer</h3><p>In the Thanksgiving week, opinions move toward the family: for every step the family stands further right on a 0–6 scale, people's views move about 0.05 points right.<a class="fn" href="#n1" id="r1" aria-label="Note 1">1</a> Overall, opinions became slightly less polarized: more people held centrist views that week.</p></div>
+        <div class="sum-item"><h3>The study</h3><p>Economist Kirsten Cornelson ran weekly online surveys of Americans and Canadians around Thanksgiving in 2019, 2021 and 2022. After cleaning, 2,006 people remain.</p></div>
+        <div class="sum-item"><h3>The answer</h3><p>In the Thanksgiving week, opinions move toward the family: for every step the family stands further right on a 0–6 scale, people's views move about 0.05 points right.<a class="fn" href="#n1" id="r1" aria-label="Note 1">1</a> The paper also finds that the holiday does not make people more polarized overall, and that slightly more people hold centrist views that week.</p></div>
         <div class="sum-item"><h3>Our check</h3><p>We rebuilt the analysis from the raw data and got the same picture.</p></div>
       </div>
     </div>
@@ -112,14 +112,14 @@
     </svg>
   </figure>
   <div class="how-steps">
-    <div><h3>Ask</h3><p>2,006 people were surveyed every week for six weeks; together they gave 10,092 answers, about five each.</p></div>
+    <div><h3>Ask</h3><p>2,006 people answered up to six weekly surveys, 10,092 answers in all, about five each.</p></div>
     <div><h3>Narrow</h3><p>606 of those answers were given in the week right after their own country's Thanksgiving.</p></div>
     <div><h3>Compare</h3><p>Each person is compared with their own other weeks, and with the other country in the same week.</p></div>
   </div>
   <details class="method">
     <summary>The method, in more detail</summary>
     <div class="method-body">
-      <p class="eq">opinion<sub>it</sub> = α<sub>i</sub> + λ<sub>t</sub> + β<sub>1</sub>·TG<sub>it</sub> + β<sub>2</sub>·TG<sub>it</sub>×family<sub>i</sub> + β<sub>3</sub>·TG<sub>it</sub>×own<sub>i</sub> + γ·controls + ε<sub>it</sub></p>
+      <p class="eq">opinion<sub>it</sub> = α<sub>i</sub> + λ<sub>t</sub> + β<sub>1</sub>·TG<sub>it</sub> + β<sub>2</sub>·TG<sub>it</sub>×family<sub>it</sub> + β<sub>3</sub>·TG<sub>it</sub>×own<sub>it</sub> + γ<sub>1</sub>·family<sub>it</sub> + γ<sub>2</sub>·own<sub>it</sub> + ε<sub>it</sub></p>
       <dl class="method-list">
         <div><dt>α<sub>i</sub>, person fixed effects</dt><dd>Everything stable about a person, such as their general political stance, drops out. Each person is compared only with themselves.</dd></div>
         <div><dt>λ<sub>t</sub>, survey-week fixed effects</dt><dd>Anything that hits all respondents in the same week, such as news that reaches both countries, drops out too.</dd></div>
@@ -221,7 +221,7 @@
 <section class="field field-grey sure" id="sure" aria-labelledby="sure-title">
   <div class="sure-top">
     <h2 id="sure-title">How sure are we?</h2>
-    <p class="verdict" id="verdict">The family effect keeps about the same size in every check we tried, though it gets less precise when we drop data. Only the fake Thanksgiving shows nothing, which is what it should do.<a class="fn" href="#n3" id="r3" aria-label="Note 3">3</a></p>
+    <p class="verdict" id="verdict">The family effect keeps about the same size in every check we tried, though it gets less precise when we drop data. Only the fake Thanksgiving shows nothing, which is what it should do.<a class="fn" href="#n3" id="r3" aria-label="Note 3">3</a> One limit no check can fix: the respondents are online survey workers on MTurk, not a representative sample.</p>
   </div>
   <div class="sure-controls">
     <div class="chips" role="group" aria-label="Checks to show" id="chips"></div>
@@ -335,7 +335,7 @@
     <form class="a" data-quiz="3" novalidate>
       <label for="q3">Name one omitted variable and the direction of the bias it causes (at least 5 words).</label>
       <textarea id="q3" name="q3" rows="4" maxlength="1200"></textarea>
-      <details class="q-hint"><summary>Need a hint?</summary><p>Look for something that happened in only one country in its Thanksgiving week and could move people differently depending on their family's politics. Then sign the bias with the formula from class: bias = γ·δ, where γ is how the omitted variable moves opinions and δ is how it relates to Thanksgiving × family.</p></details>
+      <details class="q-hint"><summary>Need a hint?</summary><p>Look for something that happened in only one country close to its Thanksgiving and could move people differently depending on their family's politics. Then sign the bias with the formula from class: bias = γ·δ, where γ is how the omitted variable moves opinions and δ is how it relates to Thanksgiving × family.</p></details>
       <button class="btn btn-small btn-ghost" type="submit">Show a model answer</button>
       <p class="feedback" role="status"></p>
       <div class="model" hidden><p>Week fixed effects only absorb shocks that hit both countries. Canada's 2019 federal election came one week after Canadian Thanksgiving. If the campaign pushed people with right-leaning families further right, the omitted variable raises opinions (γ &gt; 0) and is positively related to Thanksgiving × family (δ &gt; 0), so the bias γ·δ is upward, away from zero. Dropping 2019 leaves the estimate at 0.051 but makes it much less precise.</p></div>
@@ -369,7 +369,7 @@
       </div>
       <dl class="facts">
         <div><dt>Paper</dt><dd>Cornelson, Economic Journal, 2026</dd></div>
-        <div><dt>Data</dt><dd>10,092 answers, 2,006 people</dd></div>
+        <div><dt>Data</dt><dd>10,092 answers, 2,006 MTurk workers</dd></div>
         <div><dt>Years</dt><dd>2019, 2021, 2022</dd></div>
         <div><dt>Method</dt><dd>Panel regression with fixed effects</dd></div>
       </dl>
@@ -386,9 +386,9 @@
       <h3>Where the numbers come from</h3>
       <ol>
         <li id="n1">Table 1, column 1 of the paper; our estimate from <a href="https://github.com/dinnertablepolitics/dinnertablepolitics.github.io/blob/main/replication/code/02_table1.R">02_table1.R</a>. <a href="#r1" aria-label="Back to the text">↩</a></li>
-        <li id="n2">Figure 1, panels a–c; our event study in <a href="https://github.com/dinnertablepolitics/dinnertablepolitics.github.io/blob/main/replication/code/03_figures.R">03_figures.R</a>. <a href="#r2" aria-label="Back to the text">↩</a></li>
+        <li id="n2">Figures 1 and 2, panels a–c of the paper; our event studies in <a href="https://github.com/dinnertablepolitics/dinnertablepolitics.github.io/blob/main/replication/code/03_figures.R">03_figures.R</a>. <a href="#r2" aria-label="Back to the text">↩</a></li>
         <li id="n3">Robustness checks in <a href="https://github.com/dinnertablepolitics/dinnertablepolitics.github.io/blob/main/replication/code/04_extension.R">04_extension.R</a> and <a href="https://github.com/dinnertablepolitics/dinnertablepolitics.github.io/blob/main/replication/code/05_threats.R">05_threats.R</a>. <a href="#r3" aria-label="Back to the text">↩</a></li>
-        <li id="n4">Coefficients and their covariance from Table 1, column 1, exported by <a href="https://github.com/dinnertablepolitics/dinnertablepolitics.github.io/blob/main/replication/code/06_website_data.R">06_website_data.R</a>. <a href="#r4" aria-label="Back to the text">↩</a></li>
+        <li id="n4">Coefficients and their covariance from our replication of Table 1, column 1 (0.050, the paper has 0.048), exported by <a href="https://github.com/dinnertablepolitics/dinnertablepolitics.github.io/blob/main/replication/code/06_website_data.R">06_website_data.R</a>. <a href="#r4" aria-label="Back to the text">↩</a></li>
       </ol>
     </div>
   </div>
