@@ -1,52 +1,58 @@
 # Dinner Table Politics
 
-This repository has two parts for Empirical Methods (UZH, HS 2026): the replication package for Problem Set 3 and the interactive website for Problem Set 4. Both are about
+A replication of
 
 > Cornelson, K. (2026). Politics at the Dinner Table: Thanksgiving and Social Influences on
-> Political Polarisation. *The Economic Journal*, 136(675), 1125–1139.
+> Political Polarisation. *The Economic Journal*, 136(675), 1125–1139. https://doi.org/10.1093/ej/ueaf085
 
-The site is plain HTML, CSS and JavaScript. There is no build step, and it loads no libraries and nothing from third parties.
+by Julian Hasler, Lilly Schiemann and Yuhan Ye for Empirical Methods (University of Zurich, HS 2026). The repository holds both problem sets:
 
-Live site: https://dinnertablepolitics.github.io/
-Made by Julian Hasler, Lilly Schiemann and Yuhan Ye, under the team name Dinner Table Politics.
+| | Problem set | Where |
+|---|---|---|
+| Replication package | PS3 | [`replication/`](replication/), with its own [README](replication/README.md) |
+| Interactive website | PS4 | live at **https://dinnertablepolitics.github.io/**, source in the repository root |
 
-## Problem Set 3: the replication package
+## Reproducing the PS3 results
 
-Everything for the PS3 report is in [`replication/`](replication/): our R code, the data we used, and the tables and figures that appear in the report. Running `Rscript 00_master.R` inside `replication/` reproduces all of them. The [README in that folder](replication/README.md) explains the folder structure, the order of the scripts and which script makes which table or figure.
+You need R 4.3 or newer with `haven`, `data.table`, `fixest`, `ggplot2` and `jsonlite`. Then:
 
-The author's original replication package is not in this repository. We used its raw data file and read its Stata do-files. It is on Zenodo: Cornelson, K. (2025), replication package, https://doi.org/10.5281/zenodo.16962525 (CC BY 4.0).
+```
+cd replication
+Rscript 00_master.R
+```
 
-| Folder | Problem set |
+This runs everything from the author's raw survey file to the tables and figures in our report, in about two and a half minutes. [`replication/README.md`](replication/README.md) says which script makes which table or figure and where our code differs from the author's Stata code. The last script also writes every number the website shows (`assets/data/results.json`), so the site and the report always come from the same run.
+
+The raw data are the author's, from her replication package on Zenodo: Cornelson, K. (2025), https://doi.org/10.5281/zenodo.16962525 (CC BY 4.0). We copied only the raw survey file, not her Stata code.
+
+## Where to find the PS4 requirements on the site
+
+| Requirement | Where it is |
 |---|---|
-| `replication/` | PS3: replication code, data, output |
-| everything else (`index.html`, `assets/`, …) | PS4: the website |
-
-## Where to find the Problem Set 4 requirements
-
-| Requirement | Where it is on the site |
-|---|---|
-| Paper summary box in non-technical language | "The short version" (`#summary`), with the question, the study, the answer and our check |
-| An intuitive headline for every section | each section opens with a plain-language headline |
-| Table with dynamic functionality | "How sure are we?" (`#sure`): you can switch robustness checks on and off and change the unit (share of spread or score points) |
-| Chart with dynamic functionality | "More politics at the table" (`#table-talk`), with an outcome toggle and a US / Canada filter. The "Seat your family" calculator (`#try`) has two sliders as well. |
-| Three exam-style questions below the charts, getting harder | "Test yourself" (`#quiz`): a multiple-choice question, a calculation and an omitted-variable-bias question, each with a hint and a model answer |
-| Code | this repository. The R replication is in `replication/`, and `00_master.R` runs all of it. |
+| Paper summary in non-technical language | "The short version" ([`#summary`](https://dinnertablepolitics.github.io/#summary)): the question, the study, the answer and our check |
+| An intuitive headline for every section | every section opens with a plain-language headline |
+| Table with dynamic functionality | "How sure are we?" ([`#sure`](https://dinnertablepolitics.github.io/#sure)): switch robustness checks on and off and change the unit (share of spread or score points) |
+| Chart with dynamic functionality | "More politics at the table" ([`#table-talk`](https://dinnertablepolitics.github.io/#table-talk)): outcome toggle and a both / US / Canada filter. The "Seat your family" calculator ([`#try`](https://dinnertablepolitics.github.io/#try)) has two sliders as well. |
+| Three exam-style questions below the charts, getting harder | "Test yourself" ([`#quiz`](https://dinnertablepolitics.github.io/#quiz)): a multiple-choice question, a calculation and an omitted-variable-bias question, each with a hint and a model answer |
+| Code | this repository |
 
 ## What is where
 
 | Path | What it is |
 |---|---|
-| `index.html` | the page itself: summary, design, charts, calculator, robustness table, quiz and about section |
-| `privacy.html`, `terms.html`, `404.html` | the legal pages and our "not found" page |
-| `assets/css/style.css` | all the styles, with the design tokens at the top |
-| `assets/js/main.js` | charts, calculator, table, quiz checks and the consent-gated analytics |
-| `assets/js/config.js` | public settings (analytics is off by default). Never put secrets here. |
-| `assets/data/results.json` / `results.js` | every number on the site, exported by `replication/code/06_website_data.R` |
-| `assets/img/` | compressed WebP pictures, favicons and the social preview |
-| `assets/fonts/` | Bricolage Grotesque (SIL Open Font License), hosted with the site |
+| `index.html` | the page: summary, design, charts, calculator, robustness table, quiz and about section |
+| `privacy.html`, `terms.html`, `404.html` | privacy policy, terms of use and the "not found" page |
+| `assets/css/style.css` | all styles, with the design tokens at the top |
+| `assets/js/main.js` | charts, calculator, robustness table, quiz checks and the consent-gated analytics |
+| `assets/js/config.js` | public settings (analytics is off). No secrets. |
+| `assets/data/results.json`, `results.js` | every number on the site, written by `replication/code/06_website_data.R` |
+| `assets/img/`, `assets/seq/`, `assets/video/` | pictures, the 72 frames of the scroll-driven hero animation, and the quiz loop |
+| `assets/fonts/` | Bricolage Grotesque (SIL Open Font License 1.1), hosted with the site |
 | `robots.txt`, `sitemap.xml`, `.nojekyll` | files for search engines and GitHub Pages |
-| `tools/` | helper scripts that visitors never need: a local server, the link check and the URL setter |
-| `replication/` | the PS3 replication package (R code, data, output), with its own README |
+| `tools/` | helpers visitors never load: local server, link check, URL setter, the Blender script for all 3D scenes, and the social-preview template |
+| `replication/` | the PS3 replication package |
+
+The site is plain HTML, CSS and JavaScript, with no build step, no libraries and no requests to third parties.
 
 ## Running the site locally
 
@@ -54,45 +60,33 @@ The author's original replication package is not in this repository. We used its
 node tools/serve.mjs 8766
 ```
 
-Then open http://127.0.0.1:8766/. Opening `index.html` straight from the file system works too.
-
-## Updating the numbers
-
-Run `Rscript 00_master.R` in `replication/`. Its last step rewrites `assets/data/results.json` and `results.js`, and the page picks up the new numbers when you reload it.
-
-## Deployment
-
-GitHub Pages serves the site from the root folder of the `main` branch, with HTTPS enforced. We run `node tools/check-links.mjs` before every push. If the address ever changes, `node tools/set-site-url.mjs <new-site-url> <new-repo-url>` updates it everywhere.
+Then open http://127.0.0.1:8766/. Opening `index.html` straight from the file system works too. GitHub Pages serves the `main` branch from the root folder, and we run `node tools/check-links.mjs` before every push.
 
 ## Launch checklist
 
 | # | Item | Status |
 |---|---|---|
-| 1 | Privacy policy page | `privacy.html` |
-| 2 | Terms and conditions page | `terms.html` |
-| 3 | No secrets in the frontend | There are no keys or tokens. `config.js` only holds public settings. |
-| 4 | HTTPS everywhere | Every page sets the CSP `upgrade-insecure-requests`, and "Enforce HTTPS" is on in GitHub Pages. |
-| 5 | Cookie consent banner | Built and tied to consent. It only shows up if analytics is switched on, because otherwise the site sets no cookies. |
-| 6 | Meta titles and descriptions | On every page, together with canonical links. |
-| 7 | Social preview image | `assets/img/social-preview.jpg`, 1200×630, with Open Graph and Twitter tags. |
-| 8 | Favicon | SVG, a 32 px PNG and a 180 px Apple touch icon. |
-| 9 | Sitemap and robots.txt | Both exist. `tools/set-site-url.mjs` fills in the real address. |
-| 10 | Alt text on images | Every picture has a description, and the charts and drawings have SVG titles. |
-| 11 | Compressed images | WebP files of 39 to 320 KB, with responsive `srcset` and lazy loading below the fold. |
-| 12 | Page load speed | About 410 KB in total, no third-party requests, and the font is preloaded. |
-| 13 | Color contrast | All text meets WCAG AA (black on mint, gray and orange, and gray text #595959 on white at 7:1). |
-| 14 | Mobile friendly | The site has its own phone layout, and we checked it at 390, 768 and 1440 px. |
-| 15 | Custom 404 page | `404.html` ("This seat is empty"). |
-| 16 | No broken links | `node tools/check-links.mjs` checks every local link, file and anchor. |
-| 17 | Form validation | The browser checks quiz answers and shows a clear message. |
-| 18 | Spam protection | Nothing is ever sent to a server, so there is nothing to spam. If we add a contact form later, it needs a honeypot field or a service that filters spam. |
-| 19 | Analytics | Off on purpose, so there are no analytics and no cookies. A cookieless GoatCounter setup behind the consent banner is ready in `config.js` if we ever want it. |
-| 20 | One clear call to action | "Seat your family", the calculator, which is linked from the top bar, the hero and the picture board. |
+| 1 | Privacy policy | `privacy.html` |
+| 2 | Terms and conditions | `terms.html` |
+| 3 | No secrets in the frontend | no keys or tokens, `config.js` holds only public settings |
+| 4 | HTTPS everywhere | "Enforce HTTPS" is on, and every page sets the CSP `upgrade-insecure-requests` |
+| 5 | Cookie consent banner | built and tied to consent. It only appears if analytics is switched on, because otherwise the site sets no cookies. |
+| 6 | Meta titles and descriptions | on every page, with canonical links |
+| 7 | Social preview image | `assets/img/social-preview.jpg`, 1200×630, with Open Graph and Twitter tags |
+| 8 | Favicon | SVG, a 32 px PNG and a 180 px Apple touch icon |
+| 9 | Sitemap and robots.txt | both present |
+| 10 | Alt text | every picture has a description, and the charts have SVG titles and a text version |
+| 11 | Compressed images | WebP, 12 to 240 KB each, with responsive `srcset` and lazy loading below the fold |
+| 12 | Page load speed | about 1.2 MB on first load, most of it the hero animation frames, which load after the first frame is shown. No third-party requests. |
+| 13 | Color contrast | all text meets WCAG AA |
+| 14 | Mobile friendly | own phone layout, checked at 375, 768 and 1440 px |
+| 15 | Custom 404 page | `404.html` ("This seat is empty") |
+| 16 | No broken links | `node tools/check-links.mjs` checks every local link, file and anchor |
+| 17 | Form validation | quiz answers are checked in the browser, with a clear message |
+| 18 | Spam protection | nothing is ever sent to a server, so there is nothing to spam |
+| 19 | Analytics | off on purpose. A cookieless GoatCounter setup behind the consent banner is ready in `config.js`. |
+| 20 | One clear call to action | "Seat your family" (the calculator), linked from the top bar and the hero |
 
-## License
+## License and credits
 
-You may read, rerun and reuse our code for learning. If you do, please cite the site (see `terms.html`). The survey data come from the author's replication package and are licensed CC BY 4.0, and the typeface is under the SIL Open Font License 1.1.
-
-## Credits
-
-We built the pictures and animations ourselves as 3D scenes from simple shapes in Blender 5.3 (the script is `tools/blender-scenes.py`). The typeface is Bricolage Grotesque (SIL Open Font License 1.1). The data are from Cornelson (2025), replication package, Zenodo, doi:10.5281/zenodo.16962525, CC BY 4.0.
+You may read, rerun and reuse our code for learning. If you do, please cite the site (see `terms.html`). The survey data are from Cornelson (2025), CC BY 4.0. The typeface is Bricolage Grotesque (SIL Open Font License 1.1). We built all pictures and animations ourselves as 3D scenes in Blender 5.3 (`tools/blender-scenes.py`).

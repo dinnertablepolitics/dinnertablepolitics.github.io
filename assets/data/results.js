@@ -1,6 +1,6 @@
 window.RESULTS = 
 {
-  "generated": "2026-11-23",
+  "generated": "2026-12-13",
   "sample": {
     "observations": 10092,
     "people": 2006,
