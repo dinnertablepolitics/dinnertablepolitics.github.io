@@ -726,8 +726,8 @@ p, li, dd, figcaption { text-wrap: pretty; }
   @view-transition { navigation: none; }
 }
 
-/* dark mode, following the system setting */
-@media (prefers-color-scheme: dark) {
+/* dark mode, always on: the site has no light theme (the light values in :root are the base the dark ones override) */
+@media all {
   :root {
     --bg: #101211; --surface: #1b1e1c; --ink: #f1f3f1; --muted: #a7aca8; --grey: #262a27; --rule: #343834;
     --stage: #e6f1e2; --track: #4a4a4a; --chart-mid: #8d918e; --ok: #4ade80; --error: #f87171; --soft-on-dark: #c4c4c4;
@@ -746,4 +746,4 @@ p, li, dd, figcaption { text-wrap: pretty; }
 /* closed details really take their content out of the layout */
 .method:not([open]) .method-body { display: none; }
 
-@media (prefers-color-scheme: dark) { .ctile-fact strong { color: var(--mint); } }
+@media all { .ctile-fact strong { color: var(--mint); } }
