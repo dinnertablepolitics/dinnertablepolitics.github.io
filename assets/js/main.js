@@ -379,10 +379,12 @@
       var bw = (W - L - Rr) / d.week.length;
       el("rect", { x: xs(2) - bw / 2, y: T, width: bw, height: H - T - B, fill: C.mint }, svg);
       txt(svg, xs(2), T - 10, "Thanksgiving week", { "text-anchor": "middle", "font-size": FS, "font-weight": 600 });
+      var onMint = tok("--black");   // the light ink would vanish on the mint band
+      el("rect", { x: xs(2) - bw / 2, y: ys(0) - 1, width: bw, height: 2, fill: onMint }, svg);
       d.week.forEach(function (w, i) {
-        var b = d.b[i], se = d.se[i], x = xs(i);
-        if (se > 0) el("rect", { x: x - 2, y: ys(b + 1.96 * se), width: 4, height: Math.max(2, ys(b - 1.96 * se) - ys(b + 1.96 * se)), fill: C.ink }, svg);
-        var c = el("circle", { cx: x, cy: ys(b), r: i === 2 ? 9 : 7, fill: i === 2 ? C.orange : C.ink, stroke: C.ink, "stroke-width": 2 }, svg);
+        var b = d.b[i], se = d.se[i], x = xs(i), line = i === 2 ? onMint : C.ink;
+        if (se > 0) el("rect", { x: x - 2, y: ys(b + 1.96 * se), width: 4, height: Math.max(2, ys(b - 1.96 * se) - ys(b + 1.96 * se)), fill: line }, svg);
+        var c = el("circle", { cx: x, cy: ys(b), r: i === 2 ? 9 : 7, fill: i === 2 ? C.orange : C.ink, stroke: line, "stroke-width": 2 }, svg);
         var tl = el("title", {}, c);
         tl.textContent = "Week " + w + ": " + (pct ? (b * 100).toFixed(1) + " percentage points" : b.toFixed(3)) + (se > 0 ? " (95% range " + (pct ? ((b - 1.96 * se) * 100).toFixed(1) + " to " + ((b + 1.96 * se) * 100).toFixed(1) : (b - 1.96 * se).toFixed(3) + " to " + (b + 1.96 * se).toFixed(3)) + ")" : " (reference week)");
         var wl = w === -2 ? (small ? "−2+" : "−2 or earlier") : w === 3 ? (small ? "+3+" : "+3 or later") : (w > 0 ? "+" : w < 0 ? "−" : "") + Math.abs(w);
